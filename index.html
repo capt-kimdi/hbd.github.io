@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="celebration-section">
+            <div class="confetti-container" id="confettiContainer"></div>
+            
+            <div class="celebration-content">
+                <div class="emoji-container">
+                    <span class="emoji bounce">🎂</span>
+                    <span class="emoji bounce" style="animation-delay: 0.1s;">🎈</span>
+                    <span class="emoji bounce" style="animation-delay: 0.2s;">🎁</span>
+                    <span class="emoji bounce" style="animation-delay: 0.3s;">🎊</span>
+                </div>
+
+                <h2 class="celebration-title">Happy Birthday! 🥳</h2>
+                <p class="celebration-message">Here's your birthday surprise!</p>
+
+                <div class="audio-player">
+                    <audio id="audioPlayer" controls>
+                        <source src="birthday-song.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create confetti effect on page load
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe'];
+            const confettiCount = 50;
+            const container = document.getElementById('confettiContainer');
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.animation = `confettiFall ${2 + Math.random() * 1}s forwards`;
+                
+                container.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+        
+        // Start confetti when page loads
+        window.addEventListener('load', createConfetti);
+    </script>
+</body>
+</html>
